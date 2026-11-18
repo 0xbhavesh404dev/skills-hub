@@ -93,8 +93,35 @@ Use `--mode both` to install the bundle now **and** clone the sources for future
 - **ZCode marketplace plugins** (e.g. `design@zcode-plugins-official`) — install via the Plugins UI; they live in the plugin cache, not the skills dir.
 - **Homebrew tools** (`gh`, `node`, `pipx`) — the installer needs git + bash; install the rest as prompted.
 
+## Adding or changing skills later — refresh & push
+
+**One command** (does everything: mirrors the live install into `skills/`, refreshes `snapshot-skills/`, commits, pushes):
+
+```bash
+bash refresh.sh                     # auto commit message
+bash refresh.sh "added expo-x"      # custom commit message
+```
+
+Or manually:
+
+```bash
+# 1. mirror the live skills dir into the bundle
+rsync -a --delete ~/.zcode/skills/ ~/Documents/Skills/skills-hub/skills/ --exclude .DS_Store
+
+# 2. if you edited one of the 15 snapshot skills (wrappers/fixes), copy it there too
+cp -R ~/.zcode/skills/<skill-name> ~/Documents/Skills/skills-hub/snapshot-skills/
+
+# 3. if you installed skills from a NEW GitHub repo, add it to sources.tsv
+#    (format: mode|owner/repo|local-dirname|skill-glob — see the file's header)
+
+# 4. commit + push
+cd ~/Documents/Skills/skills-hub && git add -A && git commit -m "refresh skills" && git push
+```
+
+**Then, on any machine/agent that cloned this repo:** `git pull`, then re-run the installer with `--update` (bundle mode refreshes changed skills; sources mode also `git pull`s the upstream repos and re-applies your `snapshot-skills/` fixes on top).
+
 ## Repo hygiene
 
 - Private repo — only you can access it.
 - No secrets are committed: skill files reference API keys by name only.
-- After adding/changing skills locally, refresh the bundle: `rsync -a --delete ~/.zcode/skills/ skills/ && rm -f skills/.DS_Store`, then commit and push.
+- `refresh.sh` mirrors `~/.zcode/skills` exactly — pruning a skill locally removes it from the hub on the next refresh.
