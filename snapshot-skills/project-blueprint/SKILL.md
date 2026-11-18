@@ -1,6 +1,6 @@
 ---
 name: project-blueprint
-description: Create and keep updated the 8 project blueprint documents (PRD, DESIGN_SYSTEM, ARCHITECTURE, DATABASE, SECURITY, CODE_STYLE, TESTING, AGENTS) in every project — the shared instruction manual and technical blueprint for AI coding agents. Use at the start of work in any project (new or existing) before implementing anything, when any of these 8 files is missing or stale, when the user mentions PRD, project docs, blueprint, architecture docs, or multi-agent collaboration, and after every completed task to update the affected docs. Without them agents assume architecture, UI, database, security and style; with them every agent works from the same context.
+description: Create and keep updated the 8 project blueprint documents (PRD, DESIGN_SYSTEM, ARCHITECTURE, DATABASE, SECURITY, CODE_STYLE, TESTING, AGENTS) in every project — the shared instruction manual and technical blueprint for AI coding agents. Every agent session must take decisions according to these docs and update the affected docs after every change. Use at the start of work in any project (new or existing) before implementing anything, when any of these 8 files is missing or stale, when the user mentions PRD, project docs, blueprint, architecture docs, or multi-agent collaboration, and after every completed task. Without them agents assume architecture, UI, database, security and style; with them every agent works from the same context.
 ---
 
 # Project Blueprint — the 8 living project documents
@@ -39,6 +39,15 @@ Templates live in `templates/` of this skill's directory; `examples/` holds a co
 5. If nothing was affected, say nothing — no ritual updates.
 
 **Reading order when starting work in a repo that has these docs:** `AGENTS.md` → `PRD.md` → `ARCHITECTURE.md` → `DATABASE.md` (if the task touches data) → then the docs for the task's surface (`DESIGN_SYSTEM`, `SECURITY`, `CODE_STYLE`, `TESTING`).
+
+## Non-negotiables — every agent, every working session
+
+These two behaviors are mandatory, not optional cleanup:
+
+1. **Decisions come FROM the docs.** Before any work, read the blueprint docs for the task's surface and make every decision according to what they say — stack, schema, security rules, design tokens, conventions. If a requested task conflicts with a doc, do not silently pick one: surface the conflict, get the user's decision, update the doc first, then implement to match.
+2. **The docs get updated by every agent that works.** Whenever an agent completes any work — feature, fix, refactor, config, docs of their own — it updates the affected blueprint files as part of that work (impact map above), before reporting done. An agent that changes the code but not the docs has not finished the task.
+
+These rules apply to all agents (implementer, reviewer, tester) and all sessions. If you find a doc out of sync with reality, fix the doc first — that sync is the fix.
 
 ## Multi-agent rule
 
