@@ -1,0 +1,23 @@
+# Option 2 manifest — source GitHub repos behind the skills.
+# Columns: mode|owner/repo|local-dirname|skill-glob
+#   mode=skills : SKILL.md dirs matching the glob are copied into the skills dir (skip-if-exists)
+#   mode=docs   : cloned for reference/tooling only (wrappers, docs, MCP servers) — no skills copied
+# Order matters: ECC is the base set and must be first; snapshot-skills/ is applied after everything.
+skills|affaan-m/ECC|ECC|ECC/skills/*/
+skills|vercel-labs/agent-desktop|agent-desktop|agent-desktop/skills/*/
+skills|anthropics/skills|skills|skills/skills/*/
+skills|obra/superpowers|superpowers|superpowers/skills/*/
+skills|wshobson/agents|agents|agents/plugins/*/skills/*/
+skills|expo/skills|expo-skills|expo-skills/plugins/*/skills/*/
+skills|mattpocock/skills|mattpocock-skills|mattpocock-skills/skills/*/*/
+skills|microsoft/playwright-cli|playwright-cli|playwright-cli/skills/*/
+docs|mizorewww/laya-mlx|laya-mlx|-
+docs|IAmUnbounded/save-token-jev-clean|save-token-jev-clean|-
+docs|glips/figma-context-mcp|figma-context-mcp|-
+docs|firecrawl/firecrawl-mcp-server|firecrawl-mcp-server|-
+docs|ahujasid/mcp-for-blender|mcp-for-blender|-
+docs|microsoft/playwright-mcp|playwright-mcp|-
+docs|upstash/context7|context7|-
+docs|remotion-dev/remotion|remotion|-
+docs|expo/expo|expo|-
+docs|Graphify-Labs/graphify|graphify|-

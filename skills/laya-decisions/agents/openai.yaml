@@ -1,0 +1,3 @@
+interface:
+  display_name: "Laya Decisions"
+  short_description: "Fast local MLX judgments: choice, rubric score, true/false"

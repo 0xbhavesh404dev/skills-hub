@@ -1,0 +1,3 @@
+interface:
+  display_name: "Save Token Jev"
+  short_description: "Compact agent transcripts, keeping user text verbatim"
