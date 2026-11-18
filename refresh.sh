@@ -27,7 +27,8 @@ rsync -a --delete "$LIVE/" skills/ --exclude '.DS_Store'
 log "refreshing snapshot-skills/ from live install"
 for s in laya-decisions save-token-jev figma-context-mcp firecrawl-mcp blender-mcp \
          playwright-mcp context7 remotion graphify imagegen openai-docs \
-         reverse-engineer-anything review-agent skill-installer claude-api; do
+         reverse-engineer-anything review-agent skill-installer claude-api \
+         project-blueprint; do
   [[ -d "$LIVE/$s" ]] && rm -rf "snapshot-skills/$s" && cp -R "$LIVE/$s" "snapshot-skills/$s"
 done
 
