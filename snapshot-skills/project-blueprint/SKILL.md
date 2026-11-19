@@ -1,6 +1,6 @@
 ---
 name: project-blueprint
-description: Create and keep updated the 8 project blueprint documents (PRD, DESIGN_SYSTEM, ARCHITECTURE, DATABASE, SECURITY, CODE_STYLE, TESTING, AGENTS) in every project — the shared instruction manual and technical blueprint for AI coding agents. Every agent session must take decisions according to these docs and update the affected docs after every change. Use at the start of work in any project (new or existing) before implementing anything, when any of these 8 files is missing or stale, when the user mentions PRD, project docs, blueprint, architecture docs, or multi-agent collaboration, and after every completed task. Without them agents assume architecture, UI, database, security and style; with them every agent works from the same context.
+description: Create and keep updated the 8 project blueprint documents (PRD, DESIGN_SYSTEM, ARCHITECTURE, DATABASE, SECURITY, CODE_STYLE, TESTING, AGENTS) in every project — the shared instruction manual and technical blueprint for AI coding agents. MANDATORY every time a new project is created or scaffolded (create-next-app, create-expo-app, git init, any app scaffold) — generating the 8 docs is part of that scaffolding task. Every agent session must take decisions according to these docs and update the affected docs after every change. Use at the start of work in any project (new or existing) before implementing anything, when any of these 8 files is missing or stale, when the user mentions PRD, project docs, blueprint, architecture docs, or multi-agent collaboration. Without them agents assume architecture, UI, database, security and style; with them every agent works from the same context.
 ---
 
 # Project Blueprint — the 8 living project documents
@@ -21,6 +21,8 @@ Eight files in the project root act as the instruction manual and technical blue
 Templates live in `templates/` of this skill's directory; `examples/` holds a complete worked example (the "AI App Builder" project) showing the expected depth and tone.
 
 ## Mode A — Initialize (docs missing or incomplete in a project)
+
+**New projects: this is not optional.** Whenever you create or scaffold a new project — `create-next-app`, `create-expo-app`, `git init`, any framework scaffold, an empty repo getting its first code — generating the 8 documents is part of the same task. The scaffolding task is **not done** until all 8 exist (even if minimal: a new empty project gets short docs; they grow with the project). Do not wait to be asked.
 
 1. Read `templates/PRD.md` through `templates/AGENTS.md` (8 files) and skim `examples/PRD.md` + `examples/ARCHITECTURE.md` for the expected depth.
 2. Analyze the actual project: existing code, stack, structure, UI patterns, schema, tests. Evidence over invention — every statement must come from the repo or the user.
