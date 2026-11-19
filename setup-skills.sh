@@ -110,6 +110,27 @@ if [[ "$SKIP_CLIS" != true ]]; then
   else echo "  ok: playwright-cli"; fi
 fi
 
+# Hook: remind agents in projects lacking blueprint docs (idempotent)
+if [[ -d "$HOME/.zcode" ]]; then
+  mkdir -p "$HOME/.zcode/hooks"
+  cp "$HUB/hooks/blueprint-reminder.sh" "$HOME/.zcode/hooks/" && chmod +x "$HOME/.zcode/hooks/blueprint-reminder.sh"
+  python3 - "$HOME/.zcode/cli/config.json" <<'PY' || echo "  !! hook registration skipped — add blueprint-reminder.sh manually"
+import json, os, sys
+p = sys.argv[1]
+if not os.path.exists(p): sys.exit(0)
+cfg = json.load(open(p))
+entry = {"hooks": [{"args": [], "command": os.path.expanduser("~/.zcode/hooks/blueprint-reminder.sh"), "timeoutMs": 3000, "type": "process"}]}
+events = cfg.setdefault("hooks", {}).setdefault("events", {})
+changed = False
+for ev in ("SessionStart", "UserPromptSubmit"):
+    lst = events.setdefault(ev, [])
+    if not any("blueprint-reminder" in h.get("command", "") for g in lst for h in g.get("hooks", [])):
+        lst.append(entry); changed = True
+if changed: json.dump(cfg, open(p, "w"), indent=2)
+PY
+  echo "  blueprint reminder hook installed"
+fi
+
 if [[ -n "$SYNC_TARGETS" ]]; then
   log "Syncing into other coding agents"
   IFS=',' read -ra T <<< "$SYNC_TARGETS"

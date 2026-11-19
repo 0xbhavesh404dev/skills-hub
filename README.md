@@ -93,6 +93,10 @@ Use `--mode both` to install the bundle now **and** clone the sources for future
 - **ZCode marketplace plugins** (e.g. `design@zcode-plugins-official`) — install via the Plugins UI; they live in the plugin cache, not the skills dir.
 - **Homebrew tools** (`gh`, `node`, `pipx`) — the installer needs git + bash; install the rest as prompted.
 
+## Blueprint reminder hook (ZCode)
+
+`hooks/blueprint-reminder.sh` is installed by `setup-skills.sh` (when `~/.zcode` exists) and registered as a `SessionStart` + `UserPromptSubmit` hook: whenever the agent is in a real project (git repo / package.json / etc.) that has none of the 8 blueprint documents, the agent gets a one-line reminder to load the `project-blueprint` skill and create them first. Silent everywhere else. To change the behavior, edit `~/.zcode/hooks/blueprint-reminder.sh` — remove the two hook entries from `~/.zcode/cli/config.json` to disable.
+
 ## Adding or changing skills later — refresh & push
 
 **One command** (does everything: mirrors the live install into `skills/`, refreshes `snapshot-skills/`, commits, pushes):
